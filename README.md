@@ -30,6 +30,7 @@ Then open the local address printed by the server in a browser. Opening
 - `fonts/` - bundled woff2 fonts and their license texts
 - `LICENSE` - MIT license for the page code and text
 - `.nojekyll` - tells GitHub Pages to serve the files as-is
+- `.gitattributes` - keeps the OFL license texts byte-identical (CRLF preserved)
 
 ## Asset provenance
 
