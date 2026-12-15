@@ -1,0 +1,421 @@
+/* Benthic Systems organization page. Static, no build step.
+   Fonts are bundled locally in ./fonts (SIL OFL 1.1). No network requests.
+   Palette: org Variant A (seabed-floor) tokens only.
+   Ink #091C20, Pale Ice #B8E4F0 / #DDF5FB / #7FB8C8, highlight #F2FEFF.
+   Panel #0E242B is a raised ink surface derived from the ink ground. */
+
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/chakra-petch-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-sans-latin-var.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-mono-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-mono-latin-500.woff2") format("woff2");
+}
+
+:root {
+  --ink: #091C20;
+  --panel: #0E242B;
+  --pale: #B8E4F0;
+  --light: #DDF5FB;
+  --deep: #7FB8C8;
+  --highlight: #F2FEFF;
+  --hairline: #23414A;
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  color: var(--light);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--pale);
+  color: var(--ink);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--pale);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--pale);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1rem 2rem 0;
+}
+
+.header-link {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--pale);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--deep);
+}
+
+.header-link:hover {
+  color: var(--highlight);
+}
+
+/* ---------- Main ---------- */
+
+.page-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.hero-lockup {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-lockup img {
+  /* Source is 1280x600 on the ink ground, so it blends into the page.
+     Kit minimum digital width for this lockup is 320px; the narrow
+     layout below keeps it at or above that width. */
+  width: min(400px, 100%);
+  height: auto;
+}
+
+.lede {
+  margin: 1.5rem auto 0;
+  max-width: 38rem;
+  text-align: center;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--light);
+}
+
+/* ---------- Projects ---------- */
+
+.projects {
+  margin-top: 3rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+
+.section-rule {
+  flex: 1;
+  border-top: 1px solid var(--hairline);
+}
+
+.project-card {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--deep);
+  border-radius: 6px;
+  padding: 1.75rem 2rem;
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.card-head h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.9rem;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: var(--pale);
+}
+
+.card-tag {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+
+.card-desc {
+  margin: 1rem 0 0;
+  max-width: 44rem;
+  color: var(--light);
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--pale);
+  border: 1px solid var(--pale);
+  color: var(--ink);
+}
+
+.btn-primary:hover {
+  background: var(--light);
+  border-color: var(--light);
+  color: var(--ink);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--deep);
+  color: var(--pale);
+}
+
+.btn-secondary:hover {
+  color: var(--highlight);
+  border-color: var(--highlight);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem 1.5rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 2rem;
+  font-size: 0.85rem;
+  color: var(--deep);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-license {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 560px) {
+  .site-header {
+    padding: 1rem 1.25rem 0;
+  }
+
+  .page-main {
+    padding: 1.25rem 1.25rem 1.75rem;
+  }
+
+  .lede {
+    font-size: 1.15rem;
+    margin-top: 1.25rem;
+  }
+
+  .projects {
+    margin-top: 2.25rem;
+  }
+
+  .project-card {
+    padding: 1.25rem 1.25rem 1.4rem;
+  }
+
+  .card-head h3 {
+    font-size: 1.55rem;
+  }
+
+  .card-links {
+    flex-direction: column;
+  }
+
+  .btn {
+    text-align: center;
+  }
+
+  .site-footer {
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+}
+
+/* ---------- Motion, print, forced colors ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none;
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF;
+    color: #091C20;
+  }
+
+  .card-head h3 {
+    color: #091C20;
+  }
+
+  .lede,
+  .card-desc {
+    color: #091C20;
+  }
+
+  .section-head h2,
+  .card-tag,
+  .site-footer,
+  .footer-license {
+    color: #091C20;
+  }
+
+  .project-card {
+    background: #FFFFFF;
+    border-color: #091C20;
+    border-top-color: #091C20;
+  }
+
+  .btn-primary {
+    background: #FFFFFF;
+    border-color: #091C20;
+    color: #091C20;
+  }
+
+  .btn-secondary {
+    border-color: #091C20;
+    color: #091C20;
+  }
+
+  a {
+    color: #091C20;
+  }
+
+  .skip-link {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .project-card,
+  .section-rule,
+  .site-footer {
+    border-color: ButtonText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
