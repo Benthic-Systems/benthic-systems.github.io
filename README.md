@@ -9,7 +9,8 @@ This repository contains the static HTML, CSS, images, and fonts for that
 page. There is no build step and no JavaScript. The page makes no external
 resource requests; fonts and images are served from this repository.
 Outbound links are plain anchors to the Benthic Systems organization on
-GitHub and to the ZEROSAIL live site and repository.
+GitHub and to the ZEROSAIL, EIGETSU, and MOON ANCHOR live sites and
+repositories.
 
 ## Status
 
