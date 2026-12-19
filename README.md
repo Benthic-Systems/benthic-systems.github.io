@@ -78,5 +78,5 @@ see `fonts/OFL-*.txt`. The Benthic Systems mark and lockup images are
 organization brand assets.
 
 ZEROSAIL is a fan research project and is not affiliated with or endorsed
-by TYPE-MOON, Lasengle, Aniplex, or the FGO Project. Fate/Grand Order and
+by TYPE-MOON, Lasengle, Aniplex, or the FGO Project. Fate series and
 related names are trademarks of their respective owners.
