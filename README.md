@@ -11,7 +11,13 @@ resource requests; fonts and images are served from this repository.
 Outbound links are plain anchors to the Benthic Systems organization on
 GitHub and to the ZEROSAIL live site and repository.
 
-## Local preview
+## Status
+
+Static site with no build step or JavaScript. Use the local preview instructions below to view it.
+
+<a name="local-preview"></a>
+
+## Getting started
 
 Serve the repository root with any static file server, for example:
 
@@ -21,6 +27,13 @@ python -m http.server
 
 Then open the local address printed by the server in a browser. Opening
 `index.html` directly as a file also works, because all paths are relative.
+
+## Documentation
+
+- [File map](#files)
+- [Asset provenance](#asset-provenance)
+- [Font provenance](#font-provenance)
+- [License and trademark note](#license-and-trademark-note)
 
 ## Files
 
